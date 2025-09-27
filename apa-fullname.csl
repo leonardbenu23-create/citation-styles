@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" demote-non-dropping-particle="never">
+  <info>
+    <title>APA (Full Author Names)</title>
+    <id>http://www.zotero.org/styles/apa-fullname</id>
+    <link href="http://www.zotero.org/styles/apa" rel="independent-parent"/>
+    <author>
+      <name>Your Name</name>
+      <email>you@example.com</email>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="psychology"/>
+    <updated>2025-09-26T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- Import APA 7th rules -->
+  <macro name="author">
+    <names variable="author">
+      <name form="long" and="symbol" delimiter=", " name-as-sort-order="all" sort-separator=", "/>
+      <label form="short" prefix=" (" suffix=")" strip-periods="true"/>
+    </names>
+  </macro>
+
+  <macro name="editor">
+    <names variable="editor">
+      <name form="long" and="symbol" delimiter=", "/>
+      <label form="short" prefix=" (" suffix=")" strip-periods="true"/>
+    </names>
+  </macro>
+
+  <!-- Example bibliography layout (simplified) -->
+  <bibliography>
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout suffix=".">
+      <text macro="author" suffix=". "/>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+      <text variable="title" font-style="italic" suffix=". "/>
+      <text variable="publisher"/>
+    </layout>
+  </bibliography>
+
+  <citation>
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <text macro="author"/>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+    </layout>
+  </citation>
+</style>
